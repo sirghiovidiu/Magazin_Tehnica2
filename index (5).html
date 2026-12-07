@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalogul magazinului IT</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="#catalog" class="brand">Magazin IT</a>
+      <nav class="site-nav" aria-label="Navigare principală">
+        <a href="#catalog" class="nav-link">Catalog</a>
+        <a href="#cos" class="nav-link nav-link--cart">Coșul meu <span class="cart-count" id="cart-count">0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1 class="page-title">Tot ce îți trebuie pentru un setup bun.</h1>
+    <p class="page-subtitle">Componente și periferice verificate, cu livrare în 24 de ore.</p>
+  </section>
+
+  <div class="shop-layout">
+
+    <!-- ========== CATALOGUL PRINCIPAL ========== -->
+    <main class="catalog" id="catalog">
+      <div class="catalog-toolbar">
+        <h2 class="section-title">Catalog</h2>
+        <div class="filters" role="group" aria-label="Filtrare după categorie">
+          <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">Toate</button>
+          <button type="button" class="filter-chip" data-filter="componente" aria-pressed="false">Componente</button>
+          <button type="button" class="filter-chip" data-filter="periferice" aria-pressed="false">Periferice</button>
+        </div>
+      </div>
+
+      <div class="catalog-grid">
+
+        <article class="product-card" data-id="laptop" data-name='Laptop Ultrabook Pro 14"' data-price="4899" data-category="componente">
+          <span class="product-tag">Laptop</span>
+          <h3 class="catalog-title badge-new">Laptop Ultrabook Pro 14"</h3>
+          <p class="product-desc">Procesor 12 nuclee, 16GB RAM, SSD 1TB NVMe</p>
+          <span class="product-price">4899</span>
+          <button type="button" class="btn-buy">Adaugă în coș</button>
+        </article>
+
+        <article class="product-card" data-id="monitor" data-name='Monitor Gaming 27" 165Hz' data-price="1399" data-category="periferice">
+          <span class="product-tag">Monitor</span>
+          <h3 class="catalog-title">Monitor Gaming 27" 165Hz</h3>
+          <p class="product-desc">Panou IPS QHD, timp de răspuns 1ms</p>
+          <span class="product-price-old">1699</span>
+          <span class="product-price product-price--discount">1399</span>
+          <button type="button" class="btn-buy">Adaugă în coș</button>
+        </article>
+
+        <article class="product-card product-card--out-of-stock" data-id="rtx" data-name="Placă video RTX 4070 Ti" data-price="4150" data-category="componente">
+          <span class="product-tag">Placă video</span>
+          <h3 class="catalog-title">Placă video RTX 4070 Ti</h3>
+          <p class="product-desc">12GB GDDR6X, arhitectură Ada Lovelace</p>
+          <span class="product-price">4150</span>
+          <button type="button" class="btn-buy" aria-disabled="true">Indisponibil</button>
+        </article>
+
+        <article class="product-card" data-id="tastatura" data-name="Tastatură mecanică 75%" data-price="489" data-category="periferice">
+          <span class="product-tag">Tastatură</span>
+          <h3 class="catalog-title">Tastatură mecanică 75%</h3>
+          <p class="product-desc">Switch-uri liniare, hot-swap, iluminare RGB</p>
+          <span class="product-price">489</span>
+          <button type="button" class="btn-buy">Adaugă în coș</button>
+        </article>
+
+        <article class="product-card" data-id="ssd" data-name="SSD NVMe 2TB Gen4" data-price="749" data-category="componente">
+          <span class="product-tag">SSD</span>
+          <h3 class="catalog-title badge-new">SSD NVMe 2TB Gen4</h3>
+          <p class="product-desc">Citire 7000 MB/s, scriere 6500 MB/s</p>
+          <span class="product-price-old">899</span>
+          <span class="product-price product-price--discount">749</span>
+          <button type="button" class="btn-buy">Adaugă în coș</button>
+        </article>
+
+        <article class="product-card" data-id="casti" data-name="Căști wireless ANC" data-price="629" data-category="periferice">
+          <span class="product-tag">Căști</span>
+          <h3 class="catalog-title">Căști wireless ANC</h3>
+          <p class="product-desc">Anulare activă a zgomotului, 40 de ore autonomie</p>
+          <span class="product-price">629</span>
+          <button type="button" class="btn-buy">Adaugă în coș</button>
+        </article>
+
+      </div>
+    </main>
+
+    <!-- ========== COȘUL MEU ========== -->
+    <aside class="cart" id="cos" aria-labelledby="cart-title">
+      <h2 class="section-title" id="cart-title">Coșul meu</h2>
+
+      <p class="cart-empty" id="cart-empty">Coșul este gol. Alege un produs din catalog.</p>
+      <ul class="cart-list" id="cart-list"></ul>
+
+      <div class="cart-summary" id="cart-summary">
+        <div class="cart-total-row">
+          <span class="cart-total-label">Total</span>
+          <span class="cart-total" id="cart-total">0</span>
+        </div>
+        <button type="button" class="btn-buy btn-buy--wide" id="checkout">Finalizează comanda</button>
+        <button type="button" class="cart-clear" id="cart-clear">Golește coșul</button>
+      </div>
+
+      <p class="cart-note" id="cart-note" role="status"></p>
+    </aside>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

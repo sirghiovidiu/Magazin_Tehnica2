@@ -1,0 +1,304 @@
+/* =====================================================
+   Catalogul unui magazin IT — style.css
+   1. Variabile și grupări comune
+   2. Bază, header, hero, layout
+   3. Clase de bază reutilizabile (catalog)
+   4. Coșul meu
+   5. Pseudo-clase și pseudo-elemente
+   6. Cascadă și specificitate (K29)
+   7. Utilitare și responsive
+   ===================================================== */
+
+/* === 1. VARIABILE ȘI GRUPARE PROPRIETĂȚI COMUNE === */
+:root {
+  --ink: #14181f;
+  --muted: #5b6676;
+  --paper: #eceff4;
+  --card: #ffffff;
+  --line: #d5dbe5;
+  --accent: #2f4bff;
+  --accent-dark: #2238d4;
+  --accent-soft: #dfe5ff;
+  --sale: #d92d20;
+  --ok: #12805c;
+  --disabled: #aab2c0;
+  --radius: 12px;
+}
+
+/* Selectori grupați: aceeași familie de font pe toate componentele */
+.brand, .nav-link, .page-title, .page-subtitle, .section-title,
+.catalog-title, .product-desc, .product-tag, .product-price, .product-price-old,
+.btn-buy, .filter-chip, .cart-item, .cart-total {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+/* Selectori grupați: cifre aliniate pe verticală la toate prețurile */
+.product-price, .product-price-old, .cart-item-price, .cart-total {
+  font-variant-numeric: tabular-nums;
+}
+
+/* === 2. BAZĂ, HEADER, HERO, LAYOUT === */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--ink);
+}
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 14px 24px;
+}
+.brand { color: #fff; font-size: 1.15rem; font-weight: 700; text-decoration: none; }
+.site-nav { display: flex; gap: 8px; }
+.nav-link {
+  color: #c7cedb;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+.cart-count {
+  display: inline-block;
+  min-width: 1.5em;
+  padding: 0 6px;
+  margin-left: 4px;
+  background-color: var(--accent);
+  color: #fff;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.hero { max-width: 1160px; margin: 0 auto; padding: 48px 24px 16px; }
+.page-title {
+  max-width: 18ch;
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.page-subtitle { margin: 12px 0 0; color: var(--muted); font-size: 1.1rem; }
+
+.shop-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 32px;
+  align-items: start;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 24px;
+}
+.catalog-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.section-title { margin: 0; font-size: 1.4rem; }
+.filters { display: flex; gap: 8px; }
+.filter-chip {
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background-color: var(--card);
+  color: var(--ink);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+/* === 3. CLASE DE BAZĂ REUTILIZABILE (CATALOG) === */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.product-tag { margin-bottom: 6px; color: var(--muted); font-size: 0.85rem; }
+.catalog-title { margin: 0 0 8px; font-size: 1.1rem; line-height: 1.25; }
+.product-desc { flex: 1; margin: 0 0 16px; color: var(--muted); font-size: 0.95rem; }
+.product-price-old {
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-decoration: line-through;
+}
+.product-price {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.btn-buy {
+  display: inline-block;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.btn-buy--wide { width: 100%; }
+
+/* === 4. COȘUL MEU (stil „bon fiscal”) === */
+.cart {
+  position: sticky;
+  top: 76px;
+  padding: 20px;
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.cart .section-title { padding-bottom: 12px; border-bottom: 2px dashed var(--line); }
+.cart-empty { margin: 16px 0 4px; color: var(--muted); }
+.cart-list { margin: 0; padding: 0; list-style: none; }
+.cart-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 12px;
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.cart-item-name { font-weight: 600; font-size: 0.95rem; }
+.cart-item-price { font-weight: 700; }
+.cart-item-controls { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; }
+.cart-item-qty { min-width: 1.5em; text-align: center; font-weight: 600; }
+.qty-btn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.cart-remove, .cart-clear {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.cart-remove { margin-left: auto; }
+.cart-total-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 16px 0;
+}
+.cart-total-label { font-weight: 600; }
+.cart-total { font-size: 1.6rem; font-weight: 800; }
+.cart-clear { display: block; margin: 12px auto 0; }
+.cart-note { margin: 12px 0 0; color: var(--ok); font-weight: 600; }
+.cart-note:empty { display: none; }
+
+/* === 5. PSEUDO-CLASE ȘI PSEUDO-ELEMENTE === */
+.btn-buy:hover { background-color: var(--accent-dark); }
+.btn-buy:active { transform: translateY(1px); }
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(20, 24, 31, 0.12);
+}
+.nav-link:hover { color: #fff; background-color: #262c37; }
+.filter-chip:hover { border-color: var(--accent); }
+.qty-btn:hover { background-color: var(--accent-soft); }
+.cart-remove:hover, .cart-clear:hover { color: var(--sale); }
+
+/* Focus vizibil pentru tastatură (selectori grupați) */
+.btn-buy:focus-visible, .filter-chip:focus-visible, .nav-link:focus-visible,
+.qty-btn:focus-visible, .cart-remove:focus-visible, .cart-clear:focus-visible {
+  outline: 3px solid #93a4ff;
+  outline-offset: 2px;
+}
+
+/* Moneda se adaugă automat după orice preț (selectori grupați) */
+.product-price::after, .cart-item-price::after, .cart-total::after {
+  content: " RON";
+  font-size: 0.6em;
+  font-weight: 600;
+  color: var(--muted);
+}
+.product-price-old::after { content: " RON"; }
+
+.badge-new::before {
+  content: "NOU";
+  margin-right: 8px;
+  padding: 2px 7px;
+  background-color: var(--ok);
+  color: #ffffff;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  vertical-align: 2px;
+}
+
+/* === 6. DEMONSTRAREA PRIORITĂȚII ÎN CASCADĂ (K29) === */
+/* (a) ORDINEA ÎN SURSĂ: .product-price--discount și .product-price au aceeași
+   specificitate (0,1,0). Regula de mai jos câștigă pentru că apare DUPĂ
+   .product-price, deci în DevTools `color: var(--ink)` este tăiat. */
+.product-price--discount { color: var(--sale); }
+
+/* (b) SPECIFICITATE MAI MARE: (0,3,0) > .btn-buy (0,1,0) și > .btn-buy:hover (0,2,0).
+   Câștigă indiferent de poziția în fișier: butonul rămâne gri chiar și la hover. */
+.product-card.product-card--out-of-stock .btn-buy {
+  background-color: var(--disabled);
+  color: #4b5563;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+/* Același principiu: (0,3,0) anulează efectul :hover (0,2,0) de pe card. */
+.product-card.product-card--out-of-stock:hover {
+  transform: none;
+  box-shadow: none;
+}
+.product-card--out-of-stock { border-top-color: var(--disabled); }
+.product-card--out-of-stock .catalog-title,
+.product-card--out-of-stock .product-price { color: var(--muted); }
+
+/* Modificator de stare pentru filtre: (0,2,0) > .filter-chip (0,1,0) */
+.filter-chip.is-active {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+/* === 7. UTILITARE ȘI RESPONSIVE === */
+.is-hidden { display: none !important; }
+
+@media (max-width: 900px) {
+  .shop-layout { grid-template-columns: 1fr; }
+  .cart { position: static; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .product-card, .btn-buy { transition: none; }
+}
